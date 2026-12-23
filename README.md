@@ -16,16 +16,7 @@ Evolução do Sistema de Biblioteca desenvolvido em Web II (PHP orientado a obje
 
 - `sistema-biblioteca/` — código-fonte do sistema (base de Web II)
 - `Entregas:
-Entregável
-Documento de planejamento - PDF
-Avaliação heurística - PDF
-Protótipo de alta fidelidade - acima mencionado
-Backlog - ccccc
-Views responsivas - alteração no sistema
-Componentes reutilizáveis - alteração no sistema
-Validação e feedback - alteração no sistema
-Checklist de acessibilidade - cccccccc
-Repositório atualizado - ccccccc
+
 
 ## Como rodar
 
