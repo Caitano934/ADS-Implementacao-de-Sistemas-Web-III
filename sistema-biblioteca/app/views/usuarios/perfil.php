@@ -1,35 +1,35 @@
-<div class="card" style="max-width:560px;margin:0 auto;">
-    <div class="card-header">
-        <h2>👤 Meu Perfil</h2>
-    </div>
+<section class="card card--estreito">
+    <?php $tituloCard = '👤 Meu Perfil'; require APP . '/views/components/card-cabecalho.php'; ?>
 
-    <table style="font-size:.95rem;margin-bottom:1.5rem;">
-        <tr><td style="font-weight:600;width:130px;padding:.4rem 0;">Nome</td><td><?= e($usuario['nome']) ?></td></tr>
-        <tr><td style="font-weight:600;padding:.4rem 0;">E-mail</td><td><?= e($usuario['email']) ?></td></tr>
-        <tr><td style="font-weight:600;padding:.4rem 0;">Perfil</td>
-            <td><span class="badge <?= $usuario['perfil']==='admin'?'badge-warning':'badge-success' ?>"><?= $usuario['perfil'] ?></span></td></tr>
-        <tr><td style="font-weight:600;padding:.4rem 0;">Membro desde</td><td><?= date('d/m/Y', strtotime($usuario['criado_em'])) ?></td></tr>
-    </table>
+    <div class="tabela-responsiva"><table style="margin-bottom:1.5rem;">
+        <tr><th scope="row" class="rotulo-detalhe">Nome</th><td><?= e($usuario['nome']) ?></td></tr>
+        <tr><th scope="row" class="rotulo-detalhe">E-mail</th><td><?= e($usuario['email']) ?></td></tr>
+        <tr><th scope="row" class="rotulo-detalhe">Perfil</th>
+            <td><span class="badge <?= $usuario['perfil'] === 'admin' ? 'badge-warning' : 'badge-success' ?>"><?= e($usuario['perfil']) ?></span></td></tr>
+        <tr><th scope="row" class="rotulo-detalhe">Membro desde</th><td><?= date('d/m/Y', strtotime($usuario['criado_em'])) ?></td></tr>
+    </table></div>
 
     <hr style="border-color:#e5e7eb;margin-bottom:1.2rem;">
-    <h3 style="font-size:1rem;color:#1A3A5C;margin-bottom:1rem;">🔒 Alterar Senha</h3>
+    <h2 style="font-size:1.05rem;color:#1a3a5c;margin-bottom:1rem;">🔒 Alterar senha</h2>
 
-    <form method="POST" action="<?= url('usuario/alterarSenha') ?>">
-        <div class="form-group">
-            <label>Senha Atual <span style="color:#dc2626">*</span></label>
-            <input type="password" name="senha_atual" class="form-control" required>
-        </div>
+    <form method="POST" action="<?= url('usuario/alterarSenha') ?>" data-validar>
+        <div class="form-feedback" aria-live="polite"></div>
+        <?php
+        $idCampo = 'senha_atual'; $nomeCampo = 'senha_atual'; $rotuloCampo = 'Senha atual'; $tipoCampo = 'password';
+        $valorCampo = ''; $obrigatorioCampo = true; $atributosCampo = 'autocomplete="current-password"';
+        require APP . '/views/components/campo.php';
+        ?>
         <div class="form-row">
-            <div class="form-group">
-                <label>Nova Senha <span style="color:#dc2626">*</span></label>
-                <input type="password" name="nova_senha" class="form-control" required minlength="6">
-                <span class="form-hint">Mínimo 6 caracteres</span>
-            </div>
-            <div class="form-group">
-                <label>Confirmar Nova Senha <span style="color:#dc2626">*</span></label>
-                <input type="password" name="confirmar_nova_senha" class="form-control" required>
-            </div>
+            <?php
+            $idCampo = 'nova_senha'; $nomeCampo = 'nova_senha'; $rotuloCampo = 'Nova senha'; $tipoCampo = 'password';
+            $valorCampo = ''; $obrigatorioCampo = true; $atributosCampo = 'minlength="6" autocomplete="new-password"'; $ajudaCampo = 'Mínimo de 6 caracteres';
+            require APP . '/views/components/campo.php';
+
+            $idCampo = 'confirmar_nova_senha'; $nomeCampo = 'confirmar_nova_senha'; $rotuloCampo = 'Confirmar nova senha'; $tipoCampo = 'password';
+            $valorCampo = ''; $obrigatorioCampo = true; $atributosCampo = 'autocomplete="new-password" data-confirmar="nova_senha"';
+            require APP . '/views/components/campo.php';
+            ?>
         </div>
-        <button type="submit" class="btn btn-success" style="width:auto">🔒 Alterar Senha</button>
+        <?php $textoBotao = '🔒 Alterar senha'; $hrefBotao = null; $tipoBotao = 'success'; require APP . '/views/components/botao.php'; ?>
     </form>
-</div>
+</section>

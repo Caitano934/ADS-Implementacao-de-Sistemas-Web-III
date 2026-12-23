@@ -1,6 +1,4 @@
 <?php
-
-
 $url      = rtrim(filter_var($_GET['url'] ?? 'home', FILTER_SANITIZE_URL), '/');
 $segments = explode('/', $url);
 $controller = ucfirst(strtolower($segments[0] ?? 'home')) . 'Controller';

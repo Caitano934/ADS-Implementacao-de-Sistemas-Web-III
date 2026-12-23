@@ -87,13 +87,12 @@ INSERT IGNORE INTO usuarios (nome,email,senha,perfil) VALUES
 
 -- ============================================================
 -- EP5 — Atualizar senha do admin para hash bcrypt real
--- Senha: admin123
 -- ============================================================
 UPDATE usuarios
 SET senha = '$2y$10$iT2cQn3tRtE92vTtOgRiXubetxIBiE/xKK6eFKDBvSvxHLV16UDVm'
 WHERE email = 'admin@biblioteca.com';
 
--- Usuário leitor para testes (senha: leitor123)
+-- Usuário leitor para testes (trocar a senha antes de publicar)
 INSERT IGNORE INTO usuarios (nome, email, senha, perfil) VALUES
   ('Leitor Teste', 'leitor@biblioteca.com',
    '$2y$10$6fsFS5t79G.ee4I9xgOCE.9Mspis8qsIEy84zpT8jSvIk5/oEXAKa', 'leitor');

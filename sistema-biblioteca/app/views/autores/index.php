@@ -1,24 +1,25 @@
-<div class="card">
-    <div class="card-header"><h2>✍️ Autores</h2><a href="<?= url('autor/criar') ?>" class="btn btn-primary">+ Novo Autor</a></div>
+<section class="card">
+    <?php $tituloCard = '✍️ Autores'; $textoAcaoCard = '+ Novo Autor'; $hrefAcaoCard = isAdmin() ? url('autor/criar') : null; require APP . '/views/components/card-cabecalho.php'; ?>
     <?php if (empty($autores)): ?>
-        <p style="text-align:center;color:#9ca3af;padding:2rem;">Nenhum autor cadastrado.</p>
+        <p class="estado-vazio">Nenhum autor cadastrado.</p>
     <?php else: ?>
-    <table>
-        <thead><tr><th>#</th><th>Nome</th><th>Nacionalidade</th><th>Ações</th></tr></thead>
+    <div class="tabela-responsiva"><table>
+        <thead><tr><th scope="col">#</th><th scope="col">Nome</th><th scope="col">Nacionalidade</th><?php if (isAdmin()): ?><th scope="col">Ações</th><?php endif; ?></tr></thead>
         <tbody>
         <?php foreach ($autores as $a): ?>
             <tr>
-                <td style="color:#9ca3af;width:40px"><?= $a['id'] ?></td>
+                <td class="celula-id"><?= (int)$a['id'] ?></td>
                 <td><strong><?= e($a['nome']) ?></strong></td>
                 <td><?= e($a['nacionalidade'] ?? '—') ?></td>
-                <td style="white-space:nowrap">
-                    <a href="<?= url('autor/editar/'.$a['id']) ?>" class="btn btn-warning btn-sm">✏️ Editar</a>
-                    <button onclick="confirmarExclusao('<?= url('autor/deletar/'.$a['id']) ?>','<?= e($a['nome']) ?>')"
-                        class="btn btn-danger btn-sm">🗑 Remover</button>
-                </td>
+                <?php if (isAdmin()): ?>
+                <td class="celula-acoes"><div class="btn-acoes">
+                    <a href="<?= url('autor/editar/' . $a['id']) ?>" class="btn btn-warning btn-sm">✏️ Editar</a>
+                    <button type="button" onclick="confirmarExclusao('<?= url('autor/deletar/' . $a['id']) ?>', <?= e((string)json_encode($a['nome'], JSON_HEX_APOS | JSON_HEX_QUOT)) ?>)" class="btn btn-danger btn-sm">🗑 Remover</button>
+                </div></td>
+                <?php endif; ?>
             </tr>
         <?php endforeach; ?>
         </tbody>
-    </table>
+    </table></div>
     <?php endif; ?>
-</div>
+</section>
