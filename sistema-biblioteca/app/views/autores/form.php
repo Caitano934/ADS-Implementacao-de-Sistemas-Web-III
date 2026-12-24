@@ -1,21 +1,22 @@
-<div class="card" style="max-width:500px;margin:0 auto;">
-    <div class="card-header"><h2><?= e($titulo) ?></h2><a href="<?= url('autor/index') ?>" class="btn btn-secondary btn-sm">← Voltar</a></div>
+<section class="card card--estreito">
+    <?php $tituloCard = $titulo; $hrefVoltar = url('autor/index'); require APP . '/views/components/card-cabecalho.php'; ?>
     <?php if (!empty($erros)): ?>
-        <ul class="erros-lista"><?php foreach ($erros as $e2): ?><li><?= e($e2) ?></li><?php endforeach; ?></ul>
+        <ul class="erros-lista" role="alert"><?php foreach ($erros as $erro): ?><li><?= e($erro) ?></li><?php endforeach; ?></ul>
     <?php endif; ?>
-    <form method="POST" action="<?= url($autor && isset($autor['id']) ? 'autor/atualizar' : 'autor/salvar') ?>">
-        <?php if ($autor && isset($autor['id'])): ?><input type="hidden" name="id" value="<?= $autor['id'] ?>"><?php endif; ?>
-        <div class="form-group">
-            <label>Nome <span style="color:#dc2626">*</span></label>
-            <input type="text" name="nome" class="form-control" required maxlength="150" value="<?= e($autor['nome'] ?? '') ?>">
-        </div>
-        <div class="form-group">
-            <label>Nacionalidade</label>
-            <input type="text" name="nacionalidade" class="form-control" value="<?= e($autor['nacionalidade'] ?? '') ?>">
-        </div>
-        <div style="display:flex;gap:.75rem;margin-top:1rem;">
-            <button type="submit" class="btn btn-success">💾 Salvar</button>
-            <a href="<?= url('autor/index') ?>" class="btn btn-secondary">Cancelar</a>
+    <form method="POST" action="<?= url($autor && isset($autor['id']) ? 'autor/atualizar' : 'autor/salvar') ?>" data-validar>
+        <div class="form-feedback" aria-live="polite"></div>
+        <?php if ($autor && isset($autor['id'])): ?><input type="hidden" name="id" value="<?= (int)$autor['id'] ?>"><?php endif; ?>
+        <?php
+        $idCampo = 'nome'; $nomeCampo = 'nome'; $rotuloCampo = 'Nome'; $tipoCampo = 'text';
+        $valorCampo = $autor['nome'] ?? ''; $obrigatorioCampo = true; $atributosCampo = 'maxlength="150" autocomplete="name"';
+        require APP . '/views/components/campo.php';
+        $idCampo = 'nacionalidade'; $nomeCampo = 'nacionalidade'; $rotuloCampo = 'Nacionalidade'; $tipoCampo = 'text';
+        $valorCampo = $autor['nacionalidade'] ?? ''; $obrigatorioCampo = false; $atributosCampo = 'maxlength="100"';
+        require APP . '/views/components/campo.php';
+        ?>
+        <div class="form-acoes">
+            <?php $textoBotao = '💾 Salvar'; $hrefBotao = null; $tipoBotao = 'success'; require APP . '/views/components/botao.php'; ?>
+            <?php $textoBotao = 'Cancelar'; $hrefBotao = url('autor/index'); $tipoBotao = 'secondary'; require APP . '/views/components/botao.php'; ?>
         </div>
     </form>
-</div>
+</section>

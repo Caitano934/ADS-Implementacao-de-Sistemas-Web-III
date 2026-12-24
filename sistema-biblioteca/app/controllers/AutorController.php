@@ -7,12 +7,12 @@ class AutorController extends Controller {
     }
 
     public function criar(?string $p = null): void {
-        requireLogin();
+        requirePerfil('admin');
         $this->render('autores/form', ['titulo'=>'Cadastrar Autor','autor'=>null,'erros'=>[]]);
     }
 
     public function salvar(?string $p = null): void {
-        requireLogin();
+        requirePerfil('admin');
         $m = new Autor(); $erros = $m->validar($_POST);
         if ($erros) {
             $this->render('autores/form', ['titulo'=>'Cadastrar Autor','autor'=>$_POST,'erros'=>$erros]);
@@ -24,14 +24,14 @@ class AutorController extends Controller {
     }
 
     public function editar(?string $id = null): void {
-        requireLogin();
+        requirePerfil('admin');
         $m = new Autor(); $a = $m->porId((int)$id);
         if (!$a) { setFlash('erro','Autor não encontrado.'); redirect('autor/index'); }
         $this->render('autores/form', ['titulo'=>'Editar Autor','autor'=>$a,'erros'=>[]]);
     }
 
     public function atualizar(?string $p = null): void {
-        requireLogin();
+        requirePerfil('admin');
         $id = (int)($_POST['id'] ?? 0);
         $m  = new Autor(); $erros = $m->validar($_POST);
         if ($erros) {
@@ -44,7 +44,7 @@ class AutorController extends Controller {
     }
 
     public function deletar(?string $id = null): void {
-        requireLogin();
+        requirePerfil('admin');
         $ok = (new Autor())->deletar((int)$id);
         setFlash($ok?'sucesso':'erro', $ok?'✅ Autor removido!':'❌ Erro ao remover.');
         redirect('autor/index');

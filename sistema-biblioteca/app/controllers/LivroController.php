@@ -8,7 +8,7 @@ class LivroController extends Controller {
     }
 
     public function criar(?string $p = null): void {
-        requireLogin();
+        requirePerfil('admin');
         $this->render('livros/form', [
             'titulo'     => 'Cadastrar Livro',
             'livro'      => null,
@@ -19,7 +19,7 @@ class LivroController extends Controller {
     }
 
     public function salvar(?string $p = null): void {
-        requireLogin();
+        requirePerfil('admin');
         $m     = new Livro();
         $erros = $m->validar($_POST);
 
@@ -59,7 +59,7 @@ class LivroController extends Controller {
     }
 
     public function editar(?string $id = null): void {
-        requireLogin();
+        requirePerfil('admin');
         $m     = new Livro();
         $livro = $m->porId((int)$id);
         if (!$livro) { setFlash('erro','Livro não encontrado.'); redirect('livro/index'); }
@@ -73,7 +73,7 @@ class LivroController extends Controller {
     }
 
     public function atualizar(?string $p = null): void {
-        requireLogin();
+        requirePerfil('admin');
         $id    = (int)($_POST['id'] ?? 0);
         $m     = new Livro();
         $erros = $m->validar($_POST);
@@ -118,7 +118,7 @@ class LivroController extends Controller {
     }
 
     public function deletar(?string $id = null): void {
-        requireLogin();
+        requirePerfil('admin');
         $m  = new Livro();
         $ok = $m->deletar((int)$id);
         setFlash($ok ? 'sucesso' : 'erro', $ok ? '✅ Livro removido com sucesso!' : '❌ Erro ao remover livro.');

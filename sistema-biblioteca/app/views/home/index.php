@@ -1,9 +1,9 @@
-<div style="text-align:center;padding:3rem 1rem;">
-    <h1 style="font-size:2rem;color:#1A3A5C;margin-bottom:.5rem;">📚 Bem-vindo ao Sistema de Biblioteca</h1>
-    <p style="color:#6b7280;margin-bottom:2rem;">Gerencie o acervo, empréstimos e usuários.</p>
-    <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
-        <a href="<?= url('livro/index') ?>" class="btn btn-primary">📖 Ver Acervo</a>
-        <a href="<?= url('autor/index') ?>" class="btn btn-secondary">✍️ Autores</a>
-        <a href="<?= url('categoria/index') ?>" class="btn btn-secondary">🏷️ Categorias</a>
+<section class="inicio">
+    <h1>📚 Bem-vindo ao Sistema de Biblioteca</h1>
+    <p>Consulte o acervo e verifique a disponibilidade dos livros.</p>
+    <div class="inicio-acoes">
+        <?php $textoBotao = '📖 Ver Acervo'; $hrefBotao = url('livro/index'); $tipoBotao = 'primary'; require APP . '/views/components/botao.php'; ?>
+        <?php $textoBotao = '✍️ Autores'; $hrefBotao = url('autor/index'); $tipoBotao = 'secondary'; require APP . '/views/components/botao.php'; ?>
+        <?php $textoBotao = '🏷️ Categorias'; $hrefBotao = url('categoria/index'); $tipoBotao = 'secondary'; require APP . '/views/components/botao.php'; ?>
     </div>
-</div>
+</section>

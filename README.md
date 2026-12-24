@@ -15,7 +15,7 @@ Evolução do Sistema de Biblioteca desenvolvido em Web II (PHP orientado a obje
 ## Estrutura do repositório
 
 - `sistema-biblioteca/` — código-fonte do sistema (base de Web II)
-- `Entregas/` — entregáveis da disciplina
+
 
 ## Como rodar
 

@@ -7,12 +7,12 @@ class CategoriaController extends Controller {
     }
 
     public function criar(?string $p = null): void {
-        requireLogin();
+        requirePerfil('admin');
         $this->render('categorias/form', ['titulo'=>'Cadastrar Categoria','categoria'=>null,'erros'=>[]]);
     }
 
     public function salvar(?string $p = null): void {
-        requireLogin();
+        requirePerfil('admin');
         $m = new Categoria(); $erros = $m->validar($_POST);
         if ($erros) {
             $this->render('categorias/form', ['titulo'=>'Cadastrar Categoria','categoria'=>$_POST,'erros'=>$erros]);
@@ -24,14 +24,14 @@ class CategoriaController extends Controller {
     }
 
     public function editar(?string $id = null): void {
-        requireLogin();
+        requirePerfil('admin');
         $m = new Categoria(); $c = $m->porId((int)$id);
         if (!$c) { setFlash('erro','Categoria não encontrada.'); redirect('categoria/index'); }
         $this->render('categorias/form', ['titulo'=>'Editar Categoria','categoria'=>$c,'erros'=>[]]);
     }
 
     public function atualizar(?string $p = null): void {
-        requireLogin();
+        requirePerfil('admin');
         $id = (int)($_POST['id'] ?? 0);
         $m  = new Categoria(); $erros = $m->validar($_POST);
         if ($erros) {
@@ -44,7 +44,7 @@ class CategoriaController extends Controller {
     }
 
     public function deletar(?string $id = null): void {
-        requireLogin();
+        requirePerfil('admin');
         $ok = (new Categoria())->deletar((int)$id);
         setFlash($ok?'sucesso':'erro', $ok?'✅ Categoria removida!':'❌ Erro ao remover.');
         redirect('categoria/index');

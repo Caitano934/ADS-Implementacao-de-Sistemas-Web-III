@@ -1,7 +1,4 @@
 <?php
-
-//use Model;
-
 class Livro extends Model {
 
     public function todos(): array {
@@ -14,13 +11,11 @@ class Livro extends Model {
     }
 
     public function porId(int $id): ?array {
-
         $stmt = $this->db->prepare(
             "SELECT l.*, c.nome AS categoria_nome
              FROM livros l LEFT JOIN categorias c ON l.id_categoria = c.id
              WHERE l.id = ?"
         );
-
         $stmt->execute([$id]);
         $livro = $stmt->fetch();
         if (!$livro) return null;
@@ -29,19 +24,16 @@ class Livro extends Model {
              INNER JOIN livro_autor la ON a.id = la.id_autor
              WHERE la.id_livro = ?"
         );
-
         $stmt2->execute([$id]);
         $livro['autores'] = $stmt2->fetchAll();
         return $livro;
     }
 
     public function inserir(array $d): bool {
-
         $stmt = $this->db->prepare(
             "INSERT INTO livros (titulo,isbn,ano,sinopse,qtd_total,qtd_disponivel,capa,id_categoria)
              VALUES (:titulo,:isbn,:ano,:sinopse,:qtd_total,:qtd_disp,:capa,:cat)"
         );
-
         return $stmt->execute([
             ':titulo' => trim($d['titulo']),
             ':isbn'   => trim($d['isbn'] ?? '') ?: null,
@@ -57,14 +49,12 @@ class Livro extends Model {
     public function ultimoId(): int { return (int)$this->db->lastInsertId(); }
 
     public function vincularAutores(int $idLivro, array $ids): void {
-
         $this->db->prepare("DELETE FROM livro_autor WHERE id_livro=?")->execute([$idLivro]);
         $stmt = $this->db->prepare("INSERT IGNORE INTO livro_autor (id_livro,id_autor) VALUES (?,?)");
         foreach ($ids as $id) $stmt->execute([$idLivro, (int)$id]);
     }
 
     public function atualizar(int $id, array $d): bool {
-
         $campos = "titulo=:titulo,isbn=:isbn,ano=:ano,sinopse=:sinopse,qtd_total=:qtd,id_categoria=:cat";
         $params = [
             ':titulo' => trim($d['titulo']),
@@ -75,7 +65,6 @@ class Livro extends Model {
             ':cat'    => $d['id_categoria'] ?: null,
             ':id'     => $id,
         ];
-
         if (!empty($d['capa'])) {
             $campos .= ",capa=:capa";
             $params[':capa'] = $d['capa'];
@@ -84,7 +73,6 @@ class Livro extends Model {
     }
 
     public function deletar(int $id): bool {
-
         // Remove capa do disco se existir
         $stmt = $this->db->prepare("SELECT capa FROM livros WHERE id=?");
         $stmt->execute([$id]);
@@ -97,7 +85,6 @@ class Livro extends Model {
     }
 
     public function validar(array $d): array {
-
         $erros = [];
         if (empty(trim($d['titulo'] ?? '')))   $erros[] = 'Título é obrigatório.';
         if (strlen(trim($d['titulo'] ?? '')) > 200) $erros[] = 'Título deve ter no máximo 200 caracteres.';

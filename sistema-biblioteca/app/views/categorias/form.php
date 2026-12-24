@@ -1,21 +1,24 @@
-<div class="card" style="max-width:500px;margin:0 auto;">
-    <div class="card-header"><h2><?= e($titulo) ?></h2><a href="<?= url('categoria/index') ?>" class="btn btn-secondary btn-sm">← Voltar</a></div>
+<section class="card card--estreito">
+    <?php $tituloCard = $titulo; $hrefVoltar = url('categoria/index'); require APP . '/views/components/card-cabecalho.php'; ?>
     <?php if (!empty($erros)): ?>
-        <ul class="erros-lista"><?php foreach ($erros as $e2): ?><li><?= e($e2) ?></li><?php endforeach; ?></ul>
+        <ul class="erros-lista" role="alert"><?php foreach ($erros as $erro): ?><li><?= e($erro) ?></li><?php endforeach; ?></ul>
     <?php endif; ?>
-    <form method="POST" action="<?= url($categoria && isset($categoria['id']) ? 'categoria/atualizar' : 'categoria/salvar') ?>">
-        <?php if ($categoria && isset($categoria['id'])): ?><input type="hidden" name="id" value="<?= $categoria['id'] ?>"><?php endif; ?>
+    <form method="POST" action="<?= url($categoria && isset($categoria['id']) ? 'categoria/atualizar' : 'categoria/salvar') ?>" data-validar>
+        <div class="form-feedback" aria-live="polite"></div>
+        <?php if ($categoria && isset($categoria['id'])): ?><input type="hidden" name="id" value="<?= (int)$categoria['id'] ?>"><?php endif; ?>
+        <?php
+        $idCampo = 'nome'; $nomeCampo = 'nome'; $rotuloCampo = 'Nome'; $tipoCampo = 'text';
+        $valorCampo = $categoria['nome'] ?? ''; $obrigatorioCampo = true; $atributosCampo = 'maxlength="100"';
+        require APP . '/views/components/campo.php';
+        ?>
         <div class="form-group">
-            <label>Nome <span style="color:#dc2626">*</span></label>
-            <input type="text" name="nome" class="form-control" required value="<?= e($categoria['nome'] ?? '') ?>">
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" name="descricao" class="form-control" rows="3"><?= e($categoria['descricao'] ?? '') ?></textarea>
+            <span class="campo-erro" id="erro-descricao" role="alert"></span>
         </div>
-        <div class="form-group">
-            <label>Descrição</label>
-            <textarea name="descricao" class="form-control" rows="3"><?= e($categoria['descricao'] ?? '') ?></textarea>
-        </div>
-        <div style="display:flex;gap:.75rem;margin-top:1rem;">
-            <button type="submit" class="btn btn-success">💾 Salvar</button>
-            <a href="<?= url('categoria/index') ?>" class="btn btn-secondary">Cancelar</a>
+        <div class="form-acoes">
+            <?php $textoBotao = '💾 Salvar'; $hrefBotao = null; $tipoBotao = 'success'; require APP . '/views/components/botao.php'; ?>
+            <?php $textoBotao = 'Cancelar'; $hrefBotao = url('categoria/index'); $tipoBotao = 'secondary'; require APP . '/views/components/botao.php'; ?>
         </div>
     </form>
-</div>
+</section>
