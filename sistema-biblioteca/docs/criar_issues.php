@@ -5,6 +5,7 @@
  * Uso (a partir da raiz do projeto):
  *   php docs/criar_issues.php --dry-run   // só mostra o que seria criado
  *   php docs/criar_issues.php             // cria as issues (requer `gh auth login`)
+ *   php docs/criar_issues.php --atualizar // corrige corpo e labels das issues 1 a 11 já criadas
  *
  * O repositório padrão é o do README do projeto; troque com --repo=dono/repositorio.
  */
@@ -12,10 +13,13 @@
 $repoPadrao = 'luilsonvmartins/ADS-Implementacao-de-Sistemas-Web-III';
 $repo = $repoPadrao;
 $dryRun = false;
+$atualizar = false;
 
 foreach (array_slice($argv, 1) as $argumento) {
     if ($argumento === '--dry-run') {
         $dryRun = true;
+    } elseif ($argumento === '--atualizar') {
+        $atualizar = true;
     } elseif (str_starts_with($argumento, '--repo=')) {
         $repo = substr($argumento, strlen('--repo='));
     } else {
@@ -58,7 +62,11 @@ function lerIssues(string $caminho): array
 
 function executar(array $comando): string
 {
-    $linha = implode(' ', array_map('escapeshellarg', $comando));
+    // Aspas duplas funcionam no cmd.exe do Windows e no shell do Linux.
+    $linha = implode(' ', array_map(
+        fn ($parte) => '"' . str_replace('"', '\\"', $parte) . '"',
+        $comando
+    ));
     $saida = [];
     $codigo = 0;
     exec($linha . ' 2>&1', $saida, $codigo);
@@ -91,12 +99,26 @@ foreach (array_keys($rotulos) as $rotulo) {
     executar(['gh', 'label', 'create', $rotulo, '--repo', $repo, '--force']);
 }
 
-foreach ($issues as $issue) {
-    $comando = ['gh', 'issue', 'create', '--repo', $repo,
-                '--title', $issue['titulo'], '--body', $issue['corpo']];
-    foreach ($issue['labels'] as $rotulo) {
-        $comando[] = '--label';
-        $comando[] = $rotulo;
+foreach ($issues as $indice => $issue) {
+    // O corpo vai em arquivo temporário para não quebrar nas quebras de linha.
+    $arquivoCorpo = tempnam(sys_get_temp_dir(), 'issue');
+    file_put_contents($arquivoCorpo, $issue['corpo']);
+
+    if ($atualizar) {
+        $comando = ['gh', 'issue', 'edit', (string) ($indice + 1), '--repo', $repo,
+                    '--body-file', $arquivoCorpo];
+        foreach ($issue['labels'] as $rotulo) {
+            $comando[] = '--add-label';
+            $comando[] = $rotulo;
+        }
+    } else {
+        $comando = ['gh', 'issue', 'create', '--repo', $repo,
+                    '--title', $issue['titulo'], '--body-file', $arquivoCorpo];
+        foreach ($issue['labels'] as $rotulo) {
+            $comando[] = '--label';
+            $comando[] = $rotulo;
+        }
     }
     echo executar($comando) . "\n";
+    unlink($arquivoCorpo);
 }
