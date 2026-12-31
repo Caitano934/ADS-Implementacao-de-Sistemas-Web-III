@@ -4,6 +4,7 @@
         <ul class="erros-lista" role="alert"><?php foreach ($erros as $erro): ?><li><?= e($erro) ?></li><?php endforeach; ?></ul>
     <?php endif; ?>
     <form method="POST" action="<?= url($categoria && isset($categoria['id']) ? 'categoria/atualizar' : 'categoria/salvar') ?>" data-validar>
+        <?= csrf_field() ?>
         <div class="form-feedback" aria-live="polite"></div>
         <?php if ($categoria && isset($categoria['id'])): ?><input type="hidden" name="id" value="<?= (int)$categoria['id'] ?>"><?php endif; ?>
         <?php

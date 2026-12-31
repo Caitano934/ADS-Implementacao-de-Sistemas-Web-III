@@ -8,6 +8,7 @@
     <?php endif; ?>
 
     <form method="POST" action="<?= url($livro && isset($livro['id']) ? 'livro/atualizar' : 'livro/salvar') ?>" enctype="multipart/form-data" data-validar>
+        <?= csrf_field() ?>
         <div class="form-feedback" aria-live="polite"></div>
         <?php if ($livro && isset($livro['id'])): ?>
             <input type="hidden" name="id" value="<?= (int)$livro['id'] ?>">

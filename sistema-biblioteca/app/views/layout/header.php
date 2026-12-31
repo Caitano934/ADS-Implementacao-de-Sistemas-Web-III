@@ -39,6 +39,7 @@
         <p id="modalMensagem">Tem certeza que deseja remover este item? Esta ação não pode ser desfeita.</p>
         <div class="modal-btns">
             <form id="formExcluir" method="POST">
+                <?= csrf_field() ?>
                 <button type="submit" class="btn btn-danger">Sim, remover</button>
             </form>
             <button type="button" id="btnCancelarExclusao" onclick="fecharModal()" class="btn btn-secondary">Cancelar</button>

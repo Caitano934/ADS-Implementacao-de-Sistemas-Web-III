@@ -4,6 +4,7 @@
         <ul class="erros-lista" role="alert"><?php foreach ($erros as $erro): ?><li><?= e($erro) ?></li><?php endforeach; ?></ul>
     <?php endif; ?>
     <form method="POST" action="<?= url($autor && isset($autor['id']) ? 'autor/atualizar' : 'autor/salvar') ?>" data-validar>
+        <?= csrf_field() ?>
         <div class="form-feedback" aria-live="polite"></div>
         <?php if ($autor && isset($autor['id'])): ?><input type="hidden" name="id" value="<?= (int)$autor['id'] ?>"><?php endif; ?>
         <?php

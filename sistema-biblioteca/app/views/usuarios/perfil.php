@@ -13,6 +13,7 @@
     <h2 style="font-size:1.05rem;color:#1a3a5c;margin-bottom:1rem;">🔒 Alterar senha</h2>
 
     <form method="POST" action="<?= url('usuario/alterarSenha') ?>" data-validar>
+        <?= csrf_field() ?>
         <div class="form-feedback" aria-live="polite"></div>
         <?php
         $idCampo = 'senha_atual'; $nomeCampo = 'senha_atual'; $rotuloCampo = 'Senha atual'; $tipoCampo = 'password';

@@ -9,6 +9,7 @@
 
     <?php $editando = $usuario && isset($usuario['id']); ?>
     <form method="POST" action="<?= url($editando ? 'usuario/atualizar' : 'usuario/salvar') ?>" data-validar>
+        <?= csrf_field() ?>
         <div class="form-feedback" aria-live="polite"></div>
         <?php if ($editando): ?>
             <input type="hidden" name="id" value="<?= (int)$usuario['id'] ?>">

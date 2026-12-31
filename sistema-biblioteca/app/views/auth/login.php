@@ -16,6 +16,7 @@
     <?php if ($mensagem = flash('sucesso')): $tipo = 'success'; require APP . '/views/components/alerta.php'; endif; ?>
 
     <form method="POST" action="<?= url('auth/autenticar') ?>" data-validar>
+        <?= csrf_field() ?>
         <div class="form-feedback" aria-live="polite"></div>
         <?php
         $idCampo = 'email'; $nomeCampo = 'email'; $rotuloCampo = 'E-mail'; $tipoCampo = 'email';
