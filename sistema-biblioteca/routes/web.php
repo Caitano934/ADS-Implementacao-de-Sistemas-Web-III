@@ -17,5 +17,11 @@ $routes = [
 if (!isset($routes[$controller]) || !in_array($method, $routes[$controller])) {
     $controller = 'ErrorController'; $method = 'notFound';
 }
+
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === "POST") {
+    csrf_verify();
+
+}
+
 $ctrl = new $controller();
 $ctrl->$method($param);
