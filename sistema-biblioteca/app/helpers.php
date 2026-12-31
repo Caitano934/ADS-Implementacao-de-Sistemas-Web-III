@@ -35,3 +35,32 @@ function requirePerfil(string $perfil): void {
 function isAdmin(): bool {
     return ($_SESSION['usuario_perfil'] ?? '') === 'admin';
 }
+
+/** Gera (uma vez por sessão) e retorna o token CSRF */
+
+function csrf_token(): string {
+
+    if (empty($_SESSION['_csrf'])) {
+        $_SESSION['_csrf'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['_csrf'];
+}
+
+/** Campo escondido para colocar dentro de todo formulário POST */
+
+function csrf_field(): string {
+    return '<input type="hidden" name="_csrf" value="' . e(csrf_token()) . '">';
+}
+
+/** Bloqueia a requisição se o token não conferir */
+
+function csrf_verify(): void {
+
+    $enviado = $_POST['_csrf'] ?? '';
+    if (empty($_SESSION['_csrf']) || !is_string($enviado) || !hash_equals($_SESSION['_csrf'], $enviado)) {
+
+        http_response_code(403);
+        exit('Token CSRF inválido. Volte e tente novamente.');
+    }
+}
+
